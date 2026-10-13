@@ -1,7 +1,9 @@
 <x-sidebar>
 
     <h1>Category Management</h1>
-
+    <x-form-errors/>
+    <x-success-message/>
+    
     <form method="POST" action="{{route('categories.add')}}">
         
         <main class="productsMain">

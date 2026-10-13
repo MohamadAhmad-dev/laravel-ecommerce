@@ -1,7 +1,9 @@
 <x-sidebar>
 
     <x-go-back :title=" 'Edit ' . $product->name" route="products"/>
-
+    <x-form-errors/>
+    <x-success-message/>
+    
     <form method="POST" action="{{route('product.update', $product)}}" enctype="multipart/form-data">
 
         <main class="productsMain">

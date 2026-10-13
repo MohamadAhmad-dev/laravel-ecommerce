@@ -1,7 +1,9 @@
 <x-sidebar>
     
     <x-go-back title="Edit Tag" route="tags"/>
-
+    <x-form-errors/>
+    <x-success-message/>
+    
     <form method="POST" action="{{route('tags.update',$tag)}}">
         <main class="productsMain">
             <div>

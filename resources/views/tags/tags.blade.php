@@ -1,5 +1,7 @@
 <x-sidebar>
     <h1>Tag Management</h1>
+    <x-form-errors/>
+    <x-success-message/>
     
     <form method="POST" action="{{route('tags.add')}}">
         <main class="productsMain">

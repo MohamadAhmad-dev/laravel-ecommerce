@@ -27,7 +27,7 @@ class SlideController extends Controller
         $fields['image'] = $imageName;
 
         Slide::create($fields);
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Slide added successfully!');
     }
 
     function editSlide(Slide $slide){
@@ -49,7 +49,7 @@ class SlideController extends Controller
         }
 
         $slide->update($fields);
-        return redirect()->route('slides');
+        return redirect()->route('slides')->with('success', 'Slide updated successfully!');
     }
 
     function deleteSlide(Slide $slide){
@@ -60,7 +60,7 @@ class SlideController extends Controller
         }
 
         $slide->delete();
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Slide deleted successfully!');
     }
 
 }

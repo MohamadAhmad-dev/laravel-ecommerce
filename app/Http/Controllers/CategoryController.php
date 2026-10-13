@@ -20,7 +20,7 @@ class CategoryController extends Controller
 
         Category::create($fields);
 
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Category added successfully!');
     }
 
     function editCategory(Category $category){
@@ -35,13 +35,13 @@ class CategoryController extends Controller
 
         $category->update($fields);
 
-        return redirect()->route('categories');
+        return redirect()->route('categories')->with('success', 'Category updated successfully!');
     }
 
     function deleteCategory(Category $category){
         $category->delete();
 
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Category deleted successfully!');
     }
 
 }

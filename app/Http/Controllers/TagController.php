@@ -20,7 +20,7 @@ class TagController extends Controller
 
         Tag::create($fields);
 
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Tag added successfully!');
     }
 
     function editTag(Tag $tag){
@@ -34,12 +34,12 @@ class TagController extends Controller
 
         $tag->update($fields);
 
-        return redirect()->route('tags');
+        return redirect()->route('tags')->with('success', 'Tag updated successfully!');
     } 
 
     function deleteTag(Tag $tag){
         $tag->delete();
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Tag deleted successfully!');
     }
 
     function productTagsPage(Product $product){
@@ -58,11 +58,11 @@ class TagController extends Controller
             $product->tags()->attach($fields['tag_id']);
         }
 
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Product tag added successfully!');
     }
 
     function deleteProductTag(Product $product, Tag $tag){
         $product->tags()->detach($tag->id);
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Product tag deleted successfully!');
     }
 }

@@ -1,10 +1,13 @@
 <x-sidebar>
 
     <x-go-back :title=" 'Images for ' . $product->name" route="products"/>
-
+    
     <div class="formDiv">
         <h3>Add New Image</h3>
-    
+        
+        <x-form-errors/>
+        <x-success-message/>
+
         <form method="POST" action="{{route('product.images.add', $product)}}" enctype="multipart/form-data">
             <main class="productsMain">
                 <div>

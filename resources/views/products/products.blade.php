@@ -1,6 +1,7 @@
 <x-sidebar>
     <h1>Products Management</h1>
-
+    <x-form-errors/>
+    <x-success-message/>
     <form method="POST" action="{{route('product.add')}}" enctype="multipart/form-data">
 
         <main class="productsMain">

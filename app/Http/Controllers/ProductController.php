@@ -35,12 +35,12 @@ class ProductController extends Controller
 
         Product::create($fields);
 
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Product added successfully!');
     }
 
     function deleteProduct(Product $product){
         $product->delete();
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Product deleted successfully!');
     }
 
     function editProduct(Product $product){
@@ -74,7 +74,7 @@ class ProductController extends Controller
 
         $product->update($fields);
 
-        return redirect()->route('products');
+        return redirect()->route('products')->with('success', 'Product updated successfully!');
     }
 
     function productImages(Product $product){
@@ -93,7 +93,7 @@ class ProductController extends Controller
         $fields['image']=$imageName;
         $product->images()->create($fields);
 
-        return redirect()->route('product.images',$product);
+        return redirect()->route('product.images',$product)->with('success', 'Product image added successfully!');
 
     }
 
@@ -106,6 +106,6 @@ class ProductController extends Controller
 
         $image->delete();
 
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Product image deleted successfully!');
     }
 }   

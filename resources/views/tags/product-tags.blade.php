@@ -1,7 +1,9 @@
 <x-sidebar>
 
     <x-go-back :title="'Tags for ' . $product->name" route="products"/>
-
+    <x-form-errors/>
+    <x-success-message/>
+    
     <h3>Current Tags</h3>
     <table class="adminTables">
    

@@ -1,6 +1,8 @@
 <x-sidebar>
     <h1>Slider Management</h1>
-
+    <x-form-errors/>
+    <x-success-message/>
+    
      <form method="POST" action="{{route('slides.add')}}" enctype="multipart/form-data">
         <main class="productsMain">
             <div>

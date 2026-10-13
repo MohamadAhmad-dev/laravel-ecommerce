@@ -27,7 +27,7 @@ class AuthController extends Controller
 
         $user = User::create($feilds);
         Auth::login($user);
-        return redirect('/');
+        return redirect('/')->with('success', 'Registered successfully!');
     }
 
     function login(Request $request){

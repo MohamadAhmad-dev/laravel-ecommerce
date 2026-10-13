@@ -1,6 +1,8 @@
 <x-sidebar>
     <x-go-back title="Edit Slide" route="slides"/>
-
+    <x-form-errors/>
+    <x-success-message/>
+    
     <form method="POST" action="{{route('slides.update',$slide)}}" enctype="multipart/form-data">
         <main class="productsMain">
             <div>

@@ -1,5 +1,6 @@
 <x-Layout title="Home">
 
+<x-success-message/>
 <h1 id="homeHeader">Featured Products</h1>
 
 <p>Handpicked recommendations for you</p>
