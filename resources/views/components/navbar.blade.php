@@ -1,4 +1,4 @@
-    <nav>
+    <nav id="mainNavbar">
         <div>
             <img src="{{asset('assets/images/Shopping-cart.png')}}">
         </div>

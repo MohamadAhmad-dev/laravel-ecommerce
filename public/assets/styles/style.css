@@ -7,7 +7,7 @@ body{
     margin: 0;
 }
 
-nav{
+#mainNavbar{
     width: 100%;
     height: 70px;
     display: flex;
@@ -16,7 +16,7 @@ nav{
     border-bottom: 1px solid black;
 }
 
-nav a{
+#mainNavbar a{
     text-decoration: none;
     font-size: 20px;
     margin: 10px;
@@ -25,12 +25,12 @@ nav a{
     transition: 0.5s;
 }
 
-nav a:hover{
+#mainNavbar a:hover{
     background-color: rgb(194, 194, 169);
     border-radius: 10px;
 }
 
-nav img{
+#mainNavbar img{
     width: 70px;
     height: 70px;
 }
@@ -409,4 +409,62 @@ footer{
     border-radius: 8px;
     padding: 10px;
     margin: 15px 0;
+}
+
+#homeCarousel{
+    width: 70%;
+    height: 400px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.homeSlide{
+    display: block;
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.homeSlide.active{
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.homeSlide img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.homeSlideContent{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    color: white;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+}
+
+#prevSlide {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    padding: 10px;
+    cursor: pointer;
+}
+
+#nextSlide{
+    position: absolute;
+    top: 50%;
+    right: 0;
+    padding: 10px;
+    cursor: pointer;
 }
