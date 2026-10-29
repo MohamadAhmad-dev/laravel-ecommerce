@@ -12,5 +12,7 @@
     {{$slot}}
 
     <x-Footer/>
+
+    <script src="{{asset('assets/scripts/showProduct.js')}}"></script>
 </body>
 </html>

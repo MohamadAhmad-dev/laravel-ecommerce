@@ -35,12 +35,19 @@
             </div>
             
             <h2>{{$product->name}}</h2>
-            <p>{{$product->description}}</p>
-            <p>{{$product->price}}</p>
+            <div class="homeProductDescription">
+                {{$product->description}}
+            </div>
 
-            <div class="productButtons">
-                <button>View</button>
-                <button>Add to Cart</button>
+            <div class="productPButtons">
+                <p>{{$product->price}}</p>
+
+                <div class="productButtons">
+                    <form method="GET" action="{{route('product.show', $product->id)}}">
+                        <button>View</button>
+                    </form>
+                    <button>Add to Cart</button>
+                </div>
             </div>
         </div>
     @empty
@@ -64,11 +71,16 @@
             </div>
             
             <h2>{{$product->name}}</h2>
-            <p>{{$product->description}}</p>
-            <p>{{$product->price}}</p>
+            <div class="homeProductDescription">
+                {{$product->description}}
+            </div>
+            <p>{{$product->price}} $</p>
 
             <div class="productButtons">
-                <button>View</button>
+                
+                <form method="GET" action="{{route('product.show', $product->id)}}">
+                    <button>View</button>
+                </form>
                 <button>Add to Cart</button>
             </div>
         </div>

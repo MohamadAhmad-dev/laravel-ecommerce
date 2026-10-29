@@ -77,7 +77,7 @@
                 <td>
                     <img src="{{asset('assets/images/' . $product->image) }}" alt="{{ $product->name }}">
                 </td>
-                <td>{{$product->description}}</td>
+                <td><div class="productDescription">{{ $product->description }}</div></td>
                 <td>{{ $product->category?->name }}</td>
                 <td>{{$product->is_featured?'Yes' : 'No'}}</td>
                 <td class="tdForms">

@@ -10,6 +10,7 @@ use App\Http\Controllers\TagController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/',[MainController::class,'home'])->name('home');
+Route::get('/products/{product}',[ProductController::class,'showProduct'])->name('product.show');
 
 Route::middleware(['guest'])->group(function(){
     Route::get('/register',[AuthController::class,'registerPage'])->name('register');

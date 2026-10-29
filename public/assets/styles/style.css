@@ -1,4 +1,5 @@
 body{
+    font-family: sans-serif;
     background: linear-gradient(135deg,aliceblue 50%, rgb(245, 245, 174) );
     min-height: 100vh;
     display: flex;
@@ -122,8 +123,8 @@ footer{
 }
 
 .productDiv{
-    width: 300px;
-    height: 520px;
+    width: 250px;
+    height: 600px;
     border: 1px solid rgb(201, 201, 201);
     border-radius: 10px;
     display: flex;
@@ -133,8 +134,16 @@ footer{
     background-color: white;
 }
 
+.homeProductDescription{
+    height: 180px;
+    max-height: 200px;
+    overflow: scroll;
+    text-align: center;
+}
+
 .productDiv p{
     text-align: center;
+    
 }
 
 #homeHeader{
@@ -148,6 +157,15 @@ footer{
     gap: 20px;
 }
 
+.productPButtons{
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.productButtons form{
+    margin: 0;
+}
 .productButtons button{
     background-color: rgb(65, 65, 255);
     color: white;
@@ -206,7 +224,7 @@ footer{
 }
 
 #dashboardSidebar img{
-    width: 100px;
+    width: 80px;
     margin-left: 50px;
     display: block;
 }
@@ -229,9 +247,13 @@ footer{
 
 .adminTables td{
     height: 100px;
-    overflow-wrap: break-word;
-    word-break: break-word;
 }
+
+.productDescription{
+    max-height: 100px;
+    overflow: hidden;
+}
+
 .adminTables th{
     border-top: 1px solid lightgray;
     height: 30px;
@@ -467,4 +489,84 @@ footer{
     right: 0;
     padding: 10px;
     cursor: pointer;
+}
+
+#showProductMain{
+    width: 100%;
+    height: 80%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+}
+#allImagesDiv{
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: white;
+}
+
+#productImagesDiv{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+#productImagesDiv img{
+    width: 150px;
+    height:150px;
+    object-fit: contain;
+    cursor: pointer;
+}
+#productDetails{
+    width: 45%;
+}
+
+#productDetails p, li{
+    font-size: 20px;
+}
+
+#MainImageDiv{
+    display: flex;
+    justify-content: center;
+}
+
+#MainImageDiv img{
+    width: 400px;
+    height: 400px;
+    object-fit: contain;
+}
+#labelQuantButton{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+#labelQuantButton label{
+    font-size: 20px;
+}
+#labelQuantButton input{
+    width: 300px;
+    height: 40px;
+    border-radius: 10px;
+    border: 0px;
+}
+
+#labelQuantButton button{
+    width: 150px;
+    height: 50px;
+    border-radius: 10px;
+    background-color: rgb(65, 65, 255);
+    color: white;
+    border: 0px;
+    transition: 0.5s;
+}
+
+#labelQuantButton button:hover{
+    background-color: rgb(50, 50, 198);
+}
+
+.productPrice{
+    color: rgb(64, 64, 252);
 }

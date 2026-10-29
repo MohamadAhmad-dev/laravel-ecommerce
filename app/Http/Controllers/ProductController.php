@@ -108,4 +108,8 @@ class ProductController extends Controller
 
         return redirect()->back()->with('success', 'Product image deleted successfully!');
     }
+
+    public function showProduct(Product $product){
+        return view('products.show', compact('product'));
+    }
 }   
