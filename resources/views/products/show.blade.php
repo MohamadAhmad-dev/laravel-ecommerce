@@ -18,20 +18,25 @@
             <p>{{$product->description}}</p>
             <h1 class="productPrice">{{$product->price}} $</h1>
             
-            <div id="labelQuantButton">
-                <label for="quantity">
-                    Quantity
-                </label>
+            <form method="POST" action="{{route('cart.add', $product)}}">
+                <div id="labelQuantButton">
+                    <label for="quantity">
+                        Quantity
+                    </label>
 
-                <input type="number" value="1" min="1" name="quantity">
-                
-                <button>Add to Cart</button>
-            </div>
+                    <input type="number" value="1" min="1" name="quantity" id="quantity">
+                    
+                    <button>Add to Cart</button>
+                </div>
+            </form>
 
             <p>Additional Details:</p>
             <ul>
                 <li>{{$product->details}}</li>
             </ul>
+
+            <x-form-errors/>
+            <x-success-message/>
         </div>
     </main>
 </x-Layout>

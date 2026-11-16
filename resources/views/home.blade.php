@@ -1,7 +1,7 @@
 <x-Layout title="Home">
 
 <x-success-message/>
-
+<x-form-errors/>
 <section id="homeCarousel">
     @forelse ($slides as $slide)
         <div class="homeSlide">
@@ -35,18 +35,23 @@
             </div>
             
             <h2>{{$product->name}}</h2>
+            <p>{{$product->quantity}} Item Available</p>
             <div class="homeProductDescription">
                 {{$product->description}}
             </div>
 
             <div class="productPButtons">
-                <p>{{$product->price}}</p>
+                <p class="productPrice">${{$product->price}}</p>
 
                 <div class="productButtons">
                     <form method="GET" action="{{route('product.show', $product->id)}}">
-                        <button>View</button>
+                        <button type="submit">View</button>
                     </form>
-                    <button>Add to Cart</button>
+
+                    <form method="POST" action="{{route('cart.add', $product->id)}}">
+                        <input type="number" value="1" min="1" name="quantity" id="quantity" hidden>
+                        <button type="submit">Add to Cart</button>
+                    </form>
                 </div>
             </div>
         </div>
@@ -71,17 +76,21 @@
             </div>
             
             <h2>{{$product->name}}</h2>
+            <p>{{$product->quantity}} Item Available</p>
             <div class="homeProductDescription">
                 {{$product->description}}
             </div>
-            <p>{{$product->price}} $</p>
+            <p class="productPrice">${{$product->price}} $</p>
 
             <div class="productButtons">
                 
                 <form method="GET" action="{{route('product.show', $product->id)}}">
-                    <button>View</button>
+                    <button type="submit">View</button>
                 </form>
-                <button>Add to Cart</button>
+                <form method="POST" action="{{route('cart.add', $product->id)}}">
+                        <input type="number" value="1" min="1" name="quantity" id="quantity" hidden>
+                        <button type="submit">Add to Cart</button>
+                </form>
             </div>
         </div>
     @empty
