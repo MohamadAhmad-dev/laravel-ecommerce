@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Order;
+use App\Models\OrderItem;
 use App\Models\Product;
 use Illuminate\Http\Request;
-use PHPUnit\Framework\MockObject\Stub\ReturnReference;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class CartController extends Controller
 {
@@ -96,4 +99,91 @@ class CartController extends Controller
         return back();
 
     }
+
+
+
+    public function checkout(){
+        $cart = session()->get('cart', []);
+
+        if (empty($cart)) {
+            return redirect()->route('cart.page');
+        }
+
+        $total = collect($cart)->sum(
+            fn($item) => $item['price'] * $item['quantity']
+        );
+
+        return view('cart.checkout', compact('cart', 'total'));
+    }
+
+
+
+
+    public function placeOrder(Request $request){
+        $request->validate([
+            'phone' => ['required', 'regex:/^\+?[0-9 ]+$/', 'string','max:20'],
+            'shipping_address' => ['required','string','max:1000'],
+        ]);
+
+        $cart = session()->get('cart', []);
+
+        if (empty($cart)) {
+            return redirect()->route('cart.page');
+        }
+
+        DB::transaction(function () use ($request, $cart) {
+            $products = [];
+            $total = 0;
+
+            foreach ($cart as $id => $item) {
+
+                $product = Product::where('id', $id)->lockForUpdate()->first();
+
+                if (!$product) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'cart' => 'One of the products in your cart no longer exists.'
+                    ]);
+                }
+
+                if ($product->quantity < $item['quantity']) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'cart' => 'Not enough stock available for ' . $product->name
+                    ]);
+                }
+
+                $products[$id] = $product;
+
+                $total += $product->price * $item['quantity'];
+            }
+
+            $order = Order::create([
+                'user_id' => Auth::id(),
+                'total' => $total,
+                'status' => 'pending',
+                'phone' => $request->phone,
+                'shipping_address' => $request->shipping_address,
+            ]);
+
+            foreach ($cart as $id => $item) {
+
+                $product = $products[$id];
+
+                OrderItem::create([
+                    'order_id' => $order->id,
+                    'product_id' => $product->id,
+                    'product_name' => $product->name,
+                    'price' => $product->price,
+                    'quantity' => $item['quantity'],
+                ]);
+
+                $product->decrement('quantity', $item['quantity']);
+            }
+        });
+
+            session()->forget('cart');
+
+            return redirect()->route('cart.page')
+        ->with('success', 'Your order has been placed successfully!');
+}
+
 }

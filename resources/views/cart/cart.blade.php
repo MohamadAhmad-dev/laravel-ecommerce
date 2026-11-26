@@ -1,8 +1,10 @@
 <x-Layout title="Shipping Cart">
+
+    <x-success-message/>
+    
     <h1>Shopping Cart</h1>
     <x-form-errors/>
     <table class="adminTables">
-                <h1>Total: ${{collect($cart)->sum(fn($item) => $item['price'] * $item['quantity'])}}</h1>
         <tr>
             <th>Image</th>
             <th>Name</th>
@@ -39,4 +41,12 @@
             </tr>
         @endforelse
     </table>
+
+<h1>Total: ${{collect($cart)->sum(fn($item) => $item['price'] * $item['quantity'])}}</h1>
+    
+    @if(!empty($cart))
+        <a href="{{route('checkout')}}">
+            <button class="placeOrderButton" type="button">Checkout</button>
+        </a>
+    @endif
 </x-Layout>

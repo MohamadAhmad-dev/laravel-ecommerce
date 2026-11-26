@@ -72,5 +72,8 @@ Route::middleware(['auth','admin'])->group(function(){
     Route::post('/admin/categories/{category}/delete', [CategoryController::class, 'deleteCategory'])->name('categories.delete');
 });
 
-
+Route::middleware(['auth'])->group(function(){
+    Route::get('/checkout', [CartController::class, 'checkout'])->name('checkout');
+    Route::post('/checkout', [CartController::class, 'placeOrder'])->name('checkout.place');
+});
 

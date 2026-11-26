@@ -38,7 +38,7 @@ class AuthController extends Controller
         ]);
 
         if(Auth::attempt($fields)){
-            return redirect('/')->with('success','You are now logged in!');
+            return redirect()->intended(route('home'))->with('success','You are now logged in!');
         }
         return redirect()
         ->back()

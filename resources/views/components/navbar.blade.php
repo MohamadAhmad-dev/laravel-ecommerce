@@ -6,6 +6,7 @@
         <div id="linkForm">
             <div>
                 <a href="{{route('home')}}">Home</a>
+                <a href="{{route('cart.page')}}">Cart</a>
                 @guest
                     <a href="{{route('login')}}">Login</a>
                     <a href="{{route('register')}}">Signup</a>
