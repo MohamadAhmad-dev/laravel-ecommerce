@@ -13,6 +13,7 @@
                 @endguest
 
                 @auth
+                    <a href="{{route('orders')}}">My Orders</a>
                     @if (Auth::user()->role === 'admin')
                         <a href="{{route('admin.home')}}">Admin</a>
                     @endif
@@ -20,12 +21,10 @@
             </div>
 
             <div>
-                 @auth
-
+                 @auth                    
                     <form method="POST" action="{{route('logout')}}">
                         <button>Logout</button>
                     </form>
-
                 @endauth
             </div>
     

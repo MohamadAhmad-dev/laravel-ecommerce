@@ -75,5 +75,8 @@ Route::middleware(['auth','admin'])->group(function(){
 Route::middleware(['auth'])->group(function(){
     Route::get('/checkout', [CartController::class, 'checkout'])->name('checkout');
     Route::post('/checkout', [CartController::class, 'placeOrder'])->name('checkout.place');
+
+    Route::get('/orders', [CartController::class, 'orders'])->name('orders');
+    Route::get('/orders/{order}', [CartController::class, 'orderDetails'])->name('orders.details');
 });
 

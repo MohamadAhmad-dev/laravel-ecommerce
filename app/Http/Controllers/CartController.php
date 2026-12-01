@@ -120,6 +120,7 @@ class CartController extends Controller
 
 
     public function placeOrder(Request $request){
+
         $request->validate([
             'phone' => ['required', 'regex:/^\+?[0-9 ]+$/', 'string','max:20'],
             'shipping_address' => ['required','string','max:1000'],
@@ -135,17 +136,17 @@ class CartController extends Controller
             $products = [];
             $total = 0;
 
-            foreach ($cart as $id => $item) {
+            foreach ($cart as $id => $item){
 
                 $product = Product::where('id', $id)->lockForUpdate()->first();
 
-                if (!$product) {
+                if (!$product){
                     throw \Illuminate\Validation\ValidationException::withMessages([
                         'cart' => 'One of the products in your cart no longer exists.'
                     ]);
                 }
 
-                if ($product->quantity < $item['quantity']) {
+                if ($product->quantity < $item['quantity']){
                     throw \Illuminate\Validation\ValidationException::withMessages([
                         'cart' => 'Not enough stock available for ' . $product->name
                     ]);
@@ -164,7 +165,7 @@ class CartController extends Controller
                 'shipping_address' => $request->shipping_address,
             ]);
 
-            foreach ($cart as $id => $item) {
+            foreach ($cart as $id => $item){
 
                 $product = $products[$id];
 
@@ -182,8 +183,24 @@ class CartController extends Controller
 
             session()->forget('cart');
 
-            return redirect()->route('cart.page')
-        ->with('success', 'Your order has been placed successfully!');
+            return redirect()->route('cart.page')->with('success', 'Your order has been placed successfully!');
 }
+
+
+    public function orders(){
+    $orders = Order::where('user_id', Auth::id())->latest()->get();
+
+    return view('orders.orders', compact('orders'));
+    }
+
+    public function orderDetails(Order $order){
+        if($order->user_id != Auth::id()){
+            abort(403);
+        }
+
+        $order->load('items');
+
+        return view('orders.details', compact('order'));
+    }
 
 }

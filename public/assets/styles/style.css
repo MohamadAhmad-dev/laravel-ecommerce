@@ -259,7 +259,7 @@ footer{
     height: 30px;
 }
 
-.adminTables tr:nth-child(even){
+.adminTables tr:nth-child(odd){
     background-color: lightgray;
 }
 
@@ -618,6 +618,17 @@ footer{
     color: green;
 }
 
+.orderReturnBackImage{
+    width: 100px;
+    border-radius: 100%;
+}
 
+.orderItemsReturnBackFlex{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
 
-
+.orderItemsReturnBackFlex h1{
+    margin-right: 100px;
+}

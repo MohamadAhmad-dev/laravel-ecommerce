@@ -54,7 +54,7 @@ class ProductController extends Controller
             'name' => ['required','string','max:255'],
             'description' => ['required','string'],
             'details' => ['nullable','string'],
-            'price' => ['required','numeric','min:0'],
+            'price' => ['required','numeric','min:0','max:999999.99'],
             'quantity' => ['nullable','integer','min:0'],
             'image' => ['nullable','image','mimes:jpeg,png,jpg,webp','max:4000'],
             'category_id' => ['required', 'integer', 'exists:categories,id'],
